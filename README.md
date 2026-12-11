@@ -2,8 +2,7 @@
 ## Métis Urbanization across the Prairie Provinces?
 
 **Author:** Ally Finnerty
-
-**Course:** SOCI502: Quantitative Research Design and
+**Course:** SOCI502-Quantitative Research Design and
 Techniques at the University of British Columbia.
 
 This data story explores changes in geographic distribution of 
@@ -26,26 +25,28 @@ demographics of the Métis Nation.
 
 01) Clone or download the GitHub repository to keep the original
 file structure.
-02) Open the R project in Rstudio from the new file. 
-03) Install the required R packages.
-04) Open `final-datastory.qmd`.
-05) Render the quarto document, view each script as needed. 
+02) Open the Rstudio or RProject from the downloaded file.
+03) Open `final-datastory.qmd`.
+04) Install the required R packages.
+05) Render the quarto document, view each R script as needed. 
 
 ### Contents:
-**Final Datastory file structure**
+**Data story required files**
 - `final-datastory.qmd`
 - `milestone_3_files/` 
-  - `raw_data/`
-  - `clean_data/`
   - `01-acquire-data.R`
   - `02-clean-data.R`
   - `03-test-data.R`
   - `04-EDA.R`
   - `05-final-EDA.R`
+  - `clean_data/`
+    - 1 csv file
+  - `raw_data/`
+    - 5 csv files
   - `references.bib`
   
-*Reader can ignore milestone_1_files and milestone_2_files,* 
-*which show the development of the project over the course.*
+*Ignore milestone_1_files and milestone_2_files,* 
+*they only show the development of the project*
 
 ## Data sources:
 Statistics Canada's Census of population 2001; 2006; 2016; 2021
