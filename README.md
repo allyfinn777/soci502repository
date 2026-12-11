@@ -33,6 +33,7 @@ file structure.
 
 ### Contents:
 **Final Datastory file structure**
+- `final-datastory.qmd`
 - `milestone_3_files/` 
   - `raw_data/`
   - `clean_data/`
@@ -42,7 +43,6 @@ file structure.
   - `04-EDA.R`
   - `05-final-EDA.R`
   - `references.bib`
-- `final-datastory.qmd`
   
 *Reader can ignore milestone_1_files and milestone_2_files,* 
 *which show the development of the project over the course.*
