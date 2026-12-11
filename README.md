@@ -1,34 +1,67 @@
-# soci502repository
-This repository contains a datastory for SOCI502. 
+# soci502repository Final Project
+## Métis Urbanization across the Prairie Provinces?
 
-This project explores the changes in Métis population 
-across the prairie provinces: Manitoba, Saskatchewan and Alberta
-using Canadian Census data from 2016 and 2021.
+**Author:** Ally Finnerty
+**Course:** SOCI502: Quantitative Research Design and
+Techniques at the University of British Columbia.
 
-The analysis begins with comparing provincial data, and will 
-expand to examine trends across urban and rural communities.
+This data story explores changes in geographic distribution of 
+census-reported Métis across the prairie provinces: Manitoba, 
+Saskatchewan and Alberta from 2016-2021 census data.
+The analysis begins critically examines increasing urban trends 
+and local population concentration with a reflection on the 
+limitations of census-reported Métis identity to accurately measure
+demographics of the Métis Nation. 
 
-**Data sources:**
-- Statistics Canada, 2016 Census of Population
-- Statistics Canada, 2021 Census of Population
-- Census data from `cancensus` R package
+## Repository structure:
+- milestone_1_files (beginning of my project)
+- milestone_2_files (data acquision, cleaning, tests, EDA)
+- milestone_3_files (updated, most recent cleaning, tests, EDA)
+- final-datastory.qmd
 
-**Software and packages required:**
+### Steps to reproduce the analysis:
+
+01) Clone or download the GitHub repository to keep the original
+file structure.
+02) Open the R project in Rstudio from the new file. 
+03) Install the required R packages.
+04) Open `final-datastory.qmd`.
+05) Render the quarto document, view each script as needed. 
+
+## Contents:
+**Outline of Final Datastory file structure**
+- `final-datastory.qmd`
+- `milestone_3_files/` 
+  - `raw_data/`
+  - `clean_data/`
+  - `01-acquire-data.R`
+  - `02-clean-data.R`
+  - `03-test-data.R`
+  - `04-EDA.R`
+  - `05-final-EDA.R`
+  - `references.bib`
+  
+*Reader can ignore milestone_1_files and milestone_2_files,* 
+*which show the development of the project over the course.*
+
+## Data sources:
+Statistics Canada's Census of population 2001; 2006; 2016; 2021
+and National Household Survey in 2011.
+
+*Original census data are provided as CSV file, so that*
+*CensusMapper API key is not required to reproduce this analysis.*
+
+## Software and packages:
 - R and Rstudio applications
 - Quarto (for reproducible reports)
 - Git and Github (for version control)
+- LaTex or TinyTeX for PDF rendering
+
+## Required R packages:
 - `tidyverse` (for data cleaning and manipulation)
 - `cancensus` (to access census data)
 - `knitr` (for creating tables)
-
-## Repository structure:*
-- milestone_1_files (beginning of my project)
-- milestone_2_files (data aquision, cleaning, tests, EDA)
-- scrips (final scrips)
-- outputs (generated outputs and reports)
-
-*File structure may change and final data story is in progress*
-
-### Author
-Ally Finnerty
-
+- `ggplot1` (for data visualization)
+- `here` (for reproducible file paths)
+- `knitr` (code/outputs into reproducible documents)
+- `scales` (for formatting)

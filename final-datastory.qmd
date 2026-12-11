@@ -1,0 +1,145 @@
+---
+title: "Métis Urbanization across the Prairie Provinces?"
+author: "Ally Finnerty"
+format:
+  html: default
+  pdf: default
+bibliography: milestone_3_files/references.bib
+editor: visual
+abstract: "Previous research has suggested that the Métis population group is becoming increasingly urban over time. This research explores changes in the geographic distribution of the census-reported Métis people across Manitoba, Saskatchewan and Alberta between 2001 to 2021 to explore these trends. This analysis focuses on urban and rural population distribution over time and population concentration in 2021 and reveals that an increasing urban share does not correspond to a rural population decline. This data story critically examines the Métis population category constructed by the census and acknowledges the Métis as a distinct Indigenous nation. The results underline the importance of exercising caution when interpreting census-reported changes as demographic changes for the Métis Nation itself."
+---
+
+# Background
+
+The Prairies are the heart and historical homeland of the Métis people. This land is connected to a shared history, identity, and ancestry. Previous research has highlighted increasing urbanization among Indigenous populations, including the Métis [@aandc2013]. However, @andersen2008 wonders whether a 'Métis population' exists at all, arguing that it is a colonial construction of identity, a racialized category that reduces Indigenous nations to a category of individual identification.
+
+This data story seeks to explore how self-reported Métis geographic distribution has changed over time in urban versus rural areas. Using census data from 2001 to 2021, I examine these trends and explore the limitations of using census data. More specifically, I ask *how has the geographic distribution of the census-reported Métis population changed across urban and rural or small-town regions in Manitoba, Saskatchewan, and Alberta from 2001 to 2021?*
+
+## Definitions and Key Terms
+
+**Indigenous peoples:** The first peoples of Turtle Island, including First Nations, Métis and Inuit. Earlier terminology used by Statistics Canada used colonial terminology such as Indian and Aboriginal. A census respondent may report more than one Indigenous identity [@statscanada_identity2021].
+
+**Métis people:** A distinct Indigenous nation with its own cultural and political institutions, territorial connections and collective consciousness [@andersen2008, pp. 349-350]. Métis is a distinct identity category on the census.
+
+According to @statscanada_geo2022:
+
+**Census Subdivision (CSD):** General term for municipalities and equivalent areas outlined by provincial and territorial legislation, or other colonial divisions of land for statistical purposes.
+
+**Census metropolitan area (CMA):** One or more surrounding municipalities, with at least 100,000 people, and 50,000 living in the core center.
+
+**Census agglomeration (CA):** One or more municipalities that are centered on a larger population center of at least 10,000 people.
+
+Following @statscanada_rural2025, this analysis distinguishes between:
+
+- **Urban:** CSDs located within a CMA or CA.
+
+- **Rural and small-town:** CSDs located outside a CMA/CA.
+
+*Note: The geographical classification is based on functional labour markets rather than population size or density alone. CMA and CA boundaries may change between census years and may also contain rural territory.*
+
+## Step 01-Acquire data
+
+Using [@citeR], data were acquired using the cancensus package [@cancensus] from Statistics Canada's Census of Population and National Household Survey [@census2001; @census2006; @nhs2011; @census2016; @census2021]. This process can be accessed from the first script `01-acquire-data.R`.
+
+Statistics Canada collects census data to inform public policy, planning and resource allocation [@statscan_census_purpose]. Raw CSV files will be downloaded from this script and are available in the repository for reproducibility of results.
+
+The period from 2001-2021 was selected for a manageable twenty-year analysis across five census years. In addition, 2001 was the census year in which @andersen2008 examined in his critique of the racialization of Métis identity. My research bridges his to examine the following two decades with an interest on urban/rural division of Métis peoples.
+
+It is crucial to note that respondents can select more than one Indigenous identity [@statscanada_identity2021]. Those who identify as Métis in addition to another Indigenous identity are classified under 'multiple Indigenous responses' [@statscanada_metis2022]. For consistency across census years, this analysis only selects 'single-response Métis' which unfortunately excludes multi-Indigenous responses or and others of Indigenous ethnic origin or ancestry. It must be noted that the sample population examined in this data story reflects only census self-reported Métis identity rather than Métis Nation citizenship.
+
+## Step 02-Cleaning
+
+Data cleaning, analysis and visualization were conducted using tidyverse, ggplot, scales, here and knitr packages [@tidyverse; @ggplot; @scales; @here; @knitr].
+
+```{r}
+#| message: false
+#| warning: false
+#| include: false
+
+#library here and load in scripts
+library(here)
+
+source(here("milestone_3_files", "02-clean-data.R"))
+source(here("milestone_3_files", "03-test-data.R"))
+source(here("milestone_3_files", "05-final-EDA.R"))
+```
+
+The cleaning process can be followed through the script `02-clean-data.R`. Variables were renamed for consistency across all five datasets, retaining census subdivision (CSD) identifiers, geographic identifiers and relevant population measures.
+
+Province identifiers were converted to province names, population variables were converted to numeric values, and CSD names were standardized when necessary. A census year variable was added to each dataset before combining into one large dataset. The combined dataset was then arranged by census year, province and CSD identifier and saved as a CSV file in the `clean_data` folder.
+
+During the cleaning process, I noticed Thompson, Manitoba appeared twice in each census year. Upon investigation, these observations represent two distinct CSDs: the Rural Municipality of Thompson and the City of Thompson. Both were kept since each are different geographic identifiers which are unique from community names. In addition, missing population values were retained in this dataset and will be investigated with an understanding that this missing data does not indicate an absence.
+
+## Step 03-Tests
+
+Three tests ran to check the structure and consistency of the cleaned dataset. They can be accessed by the script `03-test-data.R`
+
+**Test 1) Dataset structure:** Verifies expected 8,384 observations and 10 variables, the presence of all 3 provinces, and checks for any missing or duplicate CSDs identifiers in each census year.
+
+**Test 2) Population values:** Ensures there are no negative values and that reported Métis counts do not exceed population covered by the initial Indigenous identity question.
+
+**Test 3) Consistency:** Compares counts between raw and cleaned Métis datasets for each census year.
+
+*Note: These tests assess the integrity of the cleaned dataset rather than accuracy or validity of the dataset.*
+
+## Step 04/05-Exploratory Data Analysis
+
+The working exploratory data analysis script is accessible through `04-EDA.R` and the final analysis included in this data story can be accessed through `05-final-EDA.R`.
+
+CSDs were classified as urban or rural based on the presence or absence of CMA or CA identifiers. Selected communities were examined across the census years to assess the consistency of these geographic identifiers. 
+
+When exploring missing Métis data, 74.4% of CSD observations with missing data had populations below 100 residents across all five years. Missing observations are largely among small community population sizes and may disproportionately affect their representation. The missing values are not replaced with zeros, all observations are retained in cleaned dataset.
+
+### Figure 1: Urban share of Métis across the Prairie Provinces
+
+```{r}
+#| echo: false
+print(metis_urban_share)
+```
+Urban share was calculated by dividing the sum of urban Métis population count by the total available Metis population count for each province and census year (excluding missing counts from calculation).
+
+*Figure 1* demonstrates an increasing the urban share of the Métis population across the prairie provinces between 2001 and 2021. Alberta maintaining the largest urban share and a relatively steady increase from approximately 64-72%. Manitoba however, experienced the smallest increase of nearly 3% points with the urban share and stabilizing around 2011. Interestingly, Saskatchewan shows the largest increase in urban share (9% points), despite maintaining the lowest urban share among the Prairies.
+
+Nonetheless, this increasing urban share does not correspond with rural population decline. All three provinces experienced growth in reported Métis populations in both urban and rural/small-town regions from 2001-2021.
+
+### Figure 2: Métis population Concentration across the Prairies
+
+```{r}
+#| echo: false
+print(metis_pop_concentration)
+```
+
+*Figure 2* explores the relationship between community population size and Métis population concentration in 2021 alone. Community population size refers to the population covered by the Indigenous identity question, and Métis concentration is calculated as the percentage of the population who reported as soley Métis identity.
+
+Saskatchewan reveals the most variation, where several small town and rural communities exhibit high Métis concentration reaching up to 80%, compared to Manitoba reaching approximately 45% and only 35% in Alberta. Despite increasing urbanization across the Prairies, the self-reported Métis population account for a substantial proportion of the population in smaller communities.
+
+*Note: Of 1,613 CSDs in 2021, 202 (12.5%) have missing Métis concentration values. These observations are retained in the dataset but are not included in the visualization.*
+
+# Findings
+
+As discussed above, *Figure 1* examines trends over time, while *Figure 2* uses 2021 census to reveal the contemporary concentration of the local population for a cross-sectional understanding between urban-rural. Together, they reveal that the census Métis population does not necessarily indicate a declining in rural or small-town areas. These changes in geographic distribution cannot be linked to residential migration alone.
+
+## Limitations
+
+There are many limitations to using census data, particularly to count marginalized or historically suppressed populations. First and foremost, random rounding and data suppression can affect reported counts and calculations, especially in small communities [@census_rounding]. 
+
+Second, the 2011 National Household Survey was voluntary, rather than the mandatory long-form Census. Therefore, response rates may be lower and comparisons across census years should be interpreted with caution [@nhs_method].
+
+Third, geographic boundaries and classifications of census metropolitan areas (CMAs) and census agglomerations (CAs) may change over census years [@statscan_boundaries2021], which may reflect geographic reclassificaton rather than migration.
+
+Finally, since census data is self-identified, changes in reported identity may also contribute to population changes [@guimond2009]. Beyond these limitations, the broader sociological concern regards how the Métis population is constructed and represented through the Canadian census.
+
+## Discussion and future research
+
+Indigenous peoples have the right to self identify. At the same time, the process of quantifying Indigenous peoples through the Canadian census poses an important sociological concern for Métis identity. Previous research identifies ethnic mobility, or changes in how people report their identity is a large factor of Indigenous urban population growth [@guimond2009]. On the other hand, @andersen2008 challenges the construction of the Métis as simply a census population. He argues that these colonial processes of racialization reduce the distinct nation to a category of individual identification. The census, as a demographic knowledge source plays a role in reproducing and legitimizing this understanding of Métis identity as a population of 'mixed race' [@andersen2008, pp. 347-348].
+
+Although this data story demonstrates an increase in urbanization among the census-reported Métis population, these findings cannot necessarily be understood as demographic changes for the Métis Nation. This understanding is important since census data informs public policy, resource allocation and federal demographics of Indigenous communities [@statscan_census_purpose].
+
+The census identity question does not distinguish between individual Métis self identification and citizenship with the Métis Nation. The introduction of a question regarding membership in a Métis organization or Settlement in the 2021 Census [@statscanada_metis2022] presents an opportunity for future research to account for the differences between census-reported Métis identity and reported membership status, although not covered in this study. 
+
+In addition, the census variables examined in this analysis does not reveal whether population changes are resulting from migration or if they are changing self identification patterns. Future research could look at the factors contributing to these geographical trends to examine why urbanization is actually happening and differing across the provinces. Most importantly, future research should incorporate Métis understandings of identity and nationhood, and can examine whether urbanization affects cultural and community belonging or kinship ties.
+
+## References
+
+::: {#refs}
+:::

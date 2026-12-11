@@ -1,5 +1,5 @@
-#Milestone 3: Metis urbanization across prairies
-#04-eda
+#Milestone 3
+#04-EDA
 
 #load packages
 
@@ -30,40 +30,11 @@ head(clean_metis_data)
 clean_metis_data |> 
   slice(1:10)
 
-#EXPLORE MISSING DATA
+# EXPLORE MISSING DATA
 
 #count missing values for each variable
 colSums(is.na(clean_metis_data))
 
-#explore missing metis population data by census year
-clean_metis_data |>
-  group_by(census_year) |>
-  summarise(
-    total_csd = n(),
-    missing_metis = sum(is.na(metis_population)),
-    percent_missing = round(missing_metis / total_csd * 100, 1))
-
-#Interesting, 2006 has highest proportion of missing metis populatiom
-#data, instead of 2011 which was anticipated. These
-#Missing data is relatively consistent across census years from 
-#11.5-16.1 percent. These percentages represent missing communities not peopl
-
-#explore population sizes of CSDs with missing Métis data
-clean_metis_data |>
-  filter(is.na(metis_population)) |>
-  summarise(
-    zero_population = sum(total_population == 0, na.rm = TRUE),
-    under_100 = sum(
-      total_population > 0 & total_population < 100,
-      na.rm = TRUE
-    ),
-    population_100_or_more = sum(
-      total_population >= 100,
-      na.rm = TRUE
-    ),
-    unknown_population = sum(is.na(total_population)))
-
-# LIMITATION---
 #explore missing metis population across years
 missing_by_year <- clean_metis_data |>
   group_by(census_year) |>
@@ -105,7 +76,7 @@ kable(
 #have recorded populations below 100 residents.
 #Missing values may disproportionately affect smaller communities.
 #Missing values will not be replaced with zeros.
-#All observations will be retained in the master dataset.
+#All observations will be retained
 
 # EXPLORING GEOGRAPHICAL DISTRIBUTION
 
@@ -123,6 +94,43 @@ kable(
   urban_coverage,
   caption = "Population coverage of urban region identifiers")
 
+#Explore geographic distribution
+#VALIDATE GEOGRAPHICAL IDENTIFIERS
+
+#examine geographical identifiers across years
+clean_metis_data |>
+  group_by(census_year) |>
+  summarise(
+    total_csd = n(),
+    urban_csd = sum(!is.na(urban_region_id)),
+    rural_csd = sum(is.na(urban_region_id)),
+    unique_urban_regions = n_distinct(
+      urban_region_id,
+      na.rm = TRUE))
+
+#examine selected metropolitan areas and agglomerations
+clean_metis_data |>
+  filter(
+    csd_name %in% c(
+      "Winnipeg", "Regina", "Saskatoon",
+      "Calgary", "Edmonton", "Brandon",
+      "Thompson", "Yorkton", "Flin Flon",
+      "The Pas")) |>
+  distinct(
+    census_year,
+    province,
+    csd_name,
+    csd_id,
+    urban_region_id
+  ) |>
+  arrange(province, csd_name, census_year) |>
+  print(n = Inf, width = Inf)
+
+#selected communities support the use of CMA_UID
+# to identify both CMAs and CAs across Census years.
+# these spot checks do not independently validate
+# every geographical assignment.
+
 # CLASSIFY GEOGRAPHICAL REGIONS
 
 #create urban and rural and small-town categories
@@ -136,10 +144,10 @@ clean_metis_data <- clean_metis_data |>
 clean_metis_data |>
   count(census_year, region_type)
 
-#Urban classification is based on available CMA/CA identifiers.
-#Rural and small-town classification assumes that missing
-#identifiers indicate locations outside CMAs and CAs.
-#This assumption requires independent validation.
+#Urban classification is based on CMA/CA identifiers.
+# Missing identifers are interpreted as locations
+# outside CMAs and CAs.
+# Selected communities were examined across all 5 years
 #Geographical boundaries may change across Census years.
 
 # EXPLORING METIS POPULATION TRENDS
@@ -160,8 +168,9 @@ kable(
       metis_population),
   caption = "Reported Métis population by province and geographical region")
 
-###Findings: absolute metis population growth in urban centres from 2001-2021
-#across all 3 prairie provinces, with alberta the most and sask the least
+###Findings: all 3 provinces show increasing urban share
+# with Saskatchewan showing largest increase 
+#this does not necessarily mean migration
 
 #calculate geographical distribution of the Métis population
 metis_distribution <- metis_by_region |>
@@ -260,9 +269,6 @@ metis_population_growth <- ggplot(
     legend.position = "bottom",
     axis.text.x = element_text(angle = 45, hjust = 1))
 #print(metis_population_growth)
-
-###Findings: absolute metis population growth in urban centres from 2001-2021
-#across all 3 prairie provinces, with alberta the most and sask the least
 
 # COMPARING METIS AND TOTAL POPULATION GROWTH
 
@@ -369,8 +375,10 @@ metis_geo_distribution <- ggplot(
 
 #print(metis_geo_distribution)
 
-###Findings: all three provinces show increasing in urban population
-#Interestingly, saskatchewan is growing the fastest
+###Findings: absolute metis population growth 
+#in urban centres from 2001-2021
+#across all 3 prairie provinces, 
+#with alberta the most and sask the least
 
 # EXPLORE METIS POPULATION CONCENTRATION
 
@@ -417,16 +425,16 @@ metis_pop_concentration <- ggplot(
     legend.position = "bottom",
     axis.text.x = element_text(angle = 45, hjust = 1)
   )
+#print(metis_pop_concentration)
 
-print(metis_pop_concentration)
-#202 CSDs have missing Métis concentration values in 2021
-#These observations are retained in the dataset but cannot be plotted
+#202 CSDs have missing Metis concentration values in 2021
+#These observations retained in the dataset but not plotted
 
-###Findings: Saskatchewan has several rural and small-town CSDs with Métis 
-#concentrations between approximately 50% and 80%.
+###Findings: Saskatchewan has several rural and small-town 
+#CSDs metis concentrations between approximately 50% and 80%.
 #Manitoba has some CSDs approaching 45%.
 #Alberta has some CSDs approaching 35%.
-#Larger cities appear to have comparatively lower Métis concentrations, 
+#Larger cities appear to have comparatively lower concentrations 
 #despite having substantial absolute Métis populations.
 
 # IDENTIFYING HIGH METIS POPULATION CONCENTRATIONS
@@ -453,5 +461,5 @@ top_metis_concentration <- clean_metis_data |>
 kable(
   top_metis_concentration,
   digits = 1,
-  caption = "Five CSDs with the highest Métis population concentrations by province, 2021")
-
+  caption = "Five CSDs with the highest Métis 
+  population concentrations by province, 2021")

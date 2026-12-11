@@ -1,5 +1,10 @@
-#Milestone 3: Metis urbanization across the prairies
-#02-Clean data
+#Milestone 3 
+#02-clean-data
+
+#Missing population values are retained as NA.
+# and are not replaced with zeros,
+# missing data do not indicate absence
+# of individuals reporting Metis identity.
 
 #load packages
 library(tidyverse)
@@ -288,7 +293,19 @@ clean_metis_data <- clean_metis_data |>
     urban_region_id) |>
   arrange(census_year, province, csd_id)
 
+#CSD names are not necessarily unique,
+# Thompson appears twice per census year
+# 4603058 (Rural Municipality of Thompson) and
+# 4622026 (City of Thompson)
+# both are retained, both are distinct 
+
 #SAVE CLEAN DATA
+
+#create clean data folder if it does not exist
+dir.create(
+  here("milestone_3_files", "clean_data"),
+  recursive = TRUE,
+  showWarnings = FALSE)
 
 #save combined clean data
 write_csv(

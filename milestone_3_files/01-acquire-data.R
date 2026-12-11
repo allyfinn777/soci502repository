@@ -1,10 +1,22 @@
-#Milestone 3: Métis urbanization across the prairie provinces
+#Milestone 3
 #01-acquire-data
+
+#NOTE: Metis population refers to the census-reported
+# single-response Metis identity category 
+# This data does not measure Metis Nation citizenship
+# Multiple Indigenous identity not part of this analysis
 
 #Load packages
 library(cancensus)
 library(tidyverse)
 library(here)
+
+# Create a raw data folder if it does not exist yet
+dir.create(
+  here("milestone_3_files", "raw_data"),
+  recursive = TRUE,
+  showWarnings = FALSE
+)
 
 #identify available census datasets
 census_datasets <- list_census_datasets()
@@ -30,9 +42,6 @@ metis_vectors_2001 <- vectors_2001 |>
       label,
       regex("Métis|Metis", ignore_case = TRUE)))
 #View(metis_vectors_2001)
-
-# Note: selecting only single response Metis identity, this excludes other
-# responses and metis origin/ethnic origin responses
 
 #identify Indigenous and non-Indigenous identity variables
 identity_vectors_2001 <- vectors_2001 |>

@@ -1,4 +1,4 @@
-#Milestone 3: Metis urbanization across prairie provinces
+#Milestone 3
 #03-test-data
 
 #load packages
@@ -36,6 +36,9 @@ stopifnot(
     clean_metis_data$census_year,
     c(2001, 2006, 2011, 2016, 2021)))
 
+# Check that no CSD identifiers are missing
+stopifnot(!anyNA(clean_metis_data$csd_id))
+
 #check for duplicate CSDs within each Census year
 stopifnot(
   !anyDuplicated(
@@ -51,12 +54,23 @@ stopifnot(
   all(clean_metis_data$total_identity_population >= 0, na.rm = TRUE),
   all(clean_metis_data$indigenous_population >= 0, na.rm = TRUE),
   all(clean_metis_data$metis_population >= 0, na.rm = TRUE),
-  all(clean_metis_data$non_indigenous_population >= 0, na.rm = TRUE)
-  )
+  all(clean_metis_data$non_indigenous_population >= 0, na.rm = TRUE))
+
+#check that reported Métis population does not
+#exceed the population covered by the identity question
+stopifnot(
+  all(
+    clean_metis_data$metis_population <=
+      clean_metis_data$total_identity_population,
+    na.rm = TRUE))
 
 print("Test 2 passed!")
 
 # TEST 3: CONSISTENCY
+
+#verify that reported metis population counts 
+# remain unchanged during cleaning process
+#tests check consistency rather than accuracy/completeness
 
 #load raw Census datasets to compare with clean totals
 raw_metis_data_2001 <- read_csv(
@@ -74,7 +88,8 @@ raw_metis_data_2016 <- read_csv(
 raw_metis_data_2021 <- read_csv(
   here("milestone_3_files", "raw_data", "raw_metis_data_2021.csv"))
 
-#calculate raw Métis population totals
+#calculate raw census-reported Metis population totals
+#missing values are excluded from the calculation
 raw_totals <- c(
   sum(raw_metis_data_2001$`v_CA01_720: Métis single response`, na.rm = TRUE),
   sum(raw_metis_data_2006$`v_CA06_567: Métis single response`, na.rm = TRUE),
@@ -82,7 +97,8 @@ raw_totals <- c(
   sum(raw_metis_data_2016$`v_CA16_3864: Métis`, na.rm = TRUE),
   sum(raw_metis_data_2021$`v_CA21_4213: Métis`, na.rm = TRUE))
 
-#calculate clean Métis population totals
+#calculate clean self-reported Metis population totals
+#missing values are excluded from the calculation
 clean_totals <- clean_metis_data |>
   group_by(census_year) |>
   summarise(
@@ -92,7 +108,9 @@ clean_totals <- clean_metis_data |>
   pull(total)
 
 #check that raw and clean totals match
-stopifnot(all(raw_totals == clean_totals))
+stopifnot(
+  length(raw_totals) == length(clean_totals),
+  all(raw_totals == clean_totals))
 
 print("Test 3 passed!")
 print("Yay! All 3 tests are complete.")
