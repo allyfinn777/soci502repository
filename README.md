@@ -2,6 +2,7 @@
 ## Métis Urbanization across the Prairie Provinces?
 
 **Author:** Ally Finnerty
+
 **Course:** SOCI502: Quantitative Research Design and
 Techniques at the University of British Columbia.
 
@@ -17,7 +18,9 @@ demographics of the Métis Nation.
 - milestone_1_files (beginning of my project)
 - milestone_2_files (data acquision, cleaning, tests, EDA)
 - milestone_3_files (updated, most recent cleaning, tests, EDA)
+- README.md
 - final-datastory.qmd
+- soci502repository.Rproj
 
 ### Steps to reproduce the analysis:
 
@@ -28,9 +31,8 @@ file structure.
 04) Open `final-datastory.qmd`.
 05) Render the quarto document, view each script as needed. 
 
-## Contents:
-**Outline of Final Datastory file structure**
-- `final-datastory.qmd`
+### Contents:
+**Final Datastory file structure**
 - `milestone_3_files/` 
   - `raw_data/`
   - `clean_data/`
@@ -40,6 +42,7 @@ file structure.
   - `04-EDA.R`
   - `05-final-EDA.R`
   - `references.bib`
+- `final-datastory.qmd`
   
 *Reader can ignore milestone_1_files and milestone_2_files,* 
 *which show the development of the project over the course.*
@@ -48,7 +51,7 @@ file structure.
 Statistics Canada's Census of population 2001; 2006; 2016; 2021
 and National Household Survey in 2011.
 
-*Original census data are provided as CSV file, so that*
+*Original census data are provided as CSV files,*
 *CensusMapper API key is not required to reproduce this analysis.*
 
 ## Software and packages:
